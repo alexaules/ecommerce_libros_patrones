@@ -1,0 +1,25 @@
+
+@startuml
+class ConfiguracionSistema <<Singleton>>
+class FabricaEntidades <<Factory>>
+class Sujeto
+class Observador
+class NotificacionUI
+class Inventario
+class Producto
+class ProductoDigital
+class ProductoFisico
+class Usuario
+class Cliente
+class Administrador
+
+Producto <|-- ProductoDigital
+Producto <|-- ProductoFisico
+Usuario <|-- Cliente
+Usuario <|-- Administrador
+Observador <|-- NotificacionUI
+Observador <|-- Inventario
+FabricaEntidades ..> Producto : crea
+FabricaEntidades ..> Usuario : crea
+Sujeto ..> Observador : notifica
+@enduml
